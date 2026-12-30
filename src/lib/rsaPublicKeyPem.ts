@@ -22,25 +22,25 @@ export function rsaPublicKeyPem(modulusB64: string, exponentB64: string): string
 	const encodedModLen = encodeLengthHex(modLen);
 	const encodedExpLen = encodeLengthHex(expLen);
 	const encodedPubkey =
-		'30'
-		+ encodeLengthHex(modLen + expLen + encodedModLen.length / 2 + encodedExpLen.length / 2 + 2)
-		+ '02'
-		+ encodedModLen
-		+ modulusHex
-		+ '02'
-		+ encodedExpLen
-		+ exponentHex;
+		'30' +
+		encodeLengthHex(modLen + expLen + encodedModLen.length / 2 + encodedExpLen.length / 2 + 2) +
+		'02' +
+		encodedModLen +
+		modulusHex +
+		'02' +
+		encodedExpLen +
+		exponentHex;
 
 	return Buffer.from(encodedPubkey, 'hex').toString('base64').toString();
 }
 
-export const buildCertFrame = (der: string): Buffer => {
+export function buildCertFrame(der: string): Buffer {
 	const match = der.toString().match(/.{1,64}/g);
 	if (!match) {
 		throw new Error('Cert data error');
 	}
 	return Buffer.from(`-----BEGIN RSA PUBLIC KEY-----\r\n${match.join('\r\n')}\r\n-----END RSA PUBLIC KEY-----\r\n`);
-};
+}
 
 function prePadSigned(hexStr: string) {
 	const msb = hexStr[0];

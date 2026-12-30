@@ -1,5 +1,5 @@
+import {generateKeyPairSync} from 'node:crypto';
 import * as jwt from 'jsonwebtoken';
-import {pki} from 'node-forge';
 import {beforeAll, describe, expect, it} from 'vitest';
 import {IssuerManager} from '../src/IssuerManager';
 import {JwtAsymmetricTokenIssuer} from '../src/issuers/JwtAsymmetricTokenIssuer';
@@ -7,8 +7,12 @@ import {JwtManager} from '../src/JwtManager';
 import {JwtBodyError} from '../src/lib/JwtBodyError';
 import {JwtHeaderError} from '../src/lib/JwtHeaderError';
 
-const keys = pki.rsa.generateKeyPair(2048);
-const privateKeyBuffer = Buffer.from(pki.privateKeyToPem(keys.privateKey));
+const {privateKey} = generateKeyPairSync('rsa', {
+	modulusLength: 2048,
+	publicKeyEncoding: {type: 'spki', format: 'pem'},
+	privateKeyEncoding: {type: 'pkcs1', format: 'pem'},
+});
+const privateKeyBuffer = Buffer.from(privateKey);
 const issuerUrl = 'http://localhost';
 const localPki = new JwtAsymmetricTokenIssuer([issuerUrl]);
 localPki.add(issuerUrl, '01', privateKeyBuffer);

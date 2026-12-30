@@ -1,6 +1,6 @@
+import {generateKeyPairSync} from 'node:crypto';
 import * as dotenv from 'dotenv';
 import * as jwt from 'jsonwebtoken';
-import {pki} from 'node-forge';
 import {beforeAll, describe, expect, it} from 'vitest';
 import {z} from 'zod';
 import {IssuerManager, JwtAsymmetricDiscoveryTokenIssuer, JwtAsymmetricTokenIssuer, JwtAzureMultiTenantTokenIssuer, JwtManager} from '../src';
@@ -20,8 +20,12 @@ const googleIdTokenSchema = z.object({
 	sub: z.string(),
 });
 
-const keys = pki.rsa.generateKeyPair(2048);
-const privateKeyBuffer = Buffer.from(pki.privateKeyToPem(keys.privateKey));
+const {privateKey} = generateKeyPairSync('rsa', {
+	modulusLength: 2048,
+	publicKeyEncoding: {type: 'spki', format: 'pem'},
+	privateKeyEncoding: {type: 'pkcs1', format: 'pem'},
+});
+const privateKeyBuffer = Buffer.from(privateKey);
 const issuerUrl = 'http://localhost';
 const localPki = new JwtAsymmetricTokenIssuer([issuerUrl]);
 localPki.add(issuerUrl, '01', privateKeyBuffer);

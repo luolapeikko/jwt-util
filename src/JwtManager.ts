@@ -5,10 +5,10 @@ import type {ILoggerLike} from '@luolapeikko/logger-type';
 import {decode, type Jwt, type JwtPayload, type VerifyOptions} from 'jsonwebtoken';
 import type {IIssuerManager} from './interfaces/IIssuerManager';
 import type {JwtResponse} from './interfaces/JwtResponse';
+import {jwtVerifyPromise} from './lib/jwt';
 import {JwtBodyError} from './lib/JwtBodyError';
 import {JwtError} from './lib/JwtError';
 import {JwtHeaderError} from './lib/JwtHeaderError';
-import {jwtVerifyPromise} from './lib/jwt';
 
 export type JwtManagerEventMapping = {
 	add: [JwtPayload];

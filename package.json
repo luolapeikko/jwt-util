@@ -17,11 +17,12 @@
     "default": "./dist/index.mjs"
   },
   "scripts": {
-    "build": "tsdown src/index.ts --sourcemap --format cjs,esm --dts --clean -c tsconfig.build.json",
+    "build": "tsdown src/index.ts --sourcemap --format cjs,esm --dts --clean --ts-config tsconfig.build.json",
     "prepublishOnly": "npm run build",
     "test": "vitest test --run --no-isolate --coverage",
     "coverage": "vitest test --run --no-isolate --reporter=dot --coverage --coverage.reporter=lcov",
-    "lint": "biome check",
+    "lint": "oxlint",
+    "format": "oxfmt --write",
     "validate": "tsc --noEmit"
   },
   "files": [
@@ -40,23 +41,23 @@
   "homepage": "https://github.com/luolapeikko/jwt-util#readme",
   "devDependencies": {
     "@avanio/expire-cache": "^0.7.0",
-    "@azure/msal-node": "^7.2.4",
-    "@biomejs/biome": "^2.6.11",
+    "@azure/msal-node": "^7.2.5",
     "@luolapeikko/cache-types": "^0.0.10",
     "@luolapeikko/logger-type": "^0.1.0",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^24.19.5",
-    "@types/node-forge": "^1.3.14",
     "@vitest/coverage-v8": "^5.1.2",
-    "c8": "^12.0.0",
     "dotenv": "^18.0.10",
-    "google-auth-library": "^11.4.0",
+    "google-auth-library": "^11.4.1",
     "jsonwebtoken": "^9.0.3",
-    "node-forge": "^1.4.4",
+    "lefthook": "^2.3.3",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
     "source-map-support": "^0.5.21",
-    "tsdown": "^0.23.10",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2",
+    "tsdown": "^0.23.13",
+    "tsrs": "^7.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
@@ -67,5 +68,5 @@
     "@types/jsonwebtoken": "^9.0",
     "jsonwebtoken": "^9.0"
   },
-  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
+  "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0"
 }
